@@ -43,7 +43,7 @@ To launch the Help Match app, follow these steps:
     npm start
     ```
 
-3. **Run the server:**
+3. **Copy `.env.example` to `.env`, add your MongoDB connection string, then run the server:**
 
     ```bash
     node src/connect.js

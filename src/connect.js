@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express = require("express");
 const { MongoClient } = require("mongodb");
 const app = express();
@@ -9,8 +10,8 @@ app.use(bodyParser.urlencoded({ extended: false }));
 app.use(bodyParser.json())
 app.use(cors());
 
-// Replace the following with your Atlas connection string                                                                                                                                        
-const url = "mongodb+srv://admin:1qgQ4KVNpE1cCCWt@users.13o48lx.mongodb.net/Users?retryWrites=true&w=majority";
+// The Atlas connection string is private: it lives in .env, never in the code
+const url = process.env.MONGODB_URI;
 
 let user = {};
 let name = "";
@@ -58,6 +59,9 @@ module.exports = {
 
 
 async function run() {
+  if (!url) {
+    throw new Error("MONGODB_URI is missing. Copy .env.example to .env and fill it in.");
+  }
   const client = new MongoClient(url, { useNewUrlParser: true, useUnifiedTopology: true });
 
   try {
